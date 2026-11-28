@@ -83,7 +83,7 @@ install-po-files:
 	$(MAKE) -C po install
 
 container-test:
-	podman build --tag $(CONTAINER_NAME) --file test/Dockerfile
+	podman build --tag $(CONTAINER_NAME) --file test/Dockerfile .
 	podman run --volume .:/kdump-anaconda-addon:Z $(CONTAINER_NAME) make test
 
 test: runpylint unittest

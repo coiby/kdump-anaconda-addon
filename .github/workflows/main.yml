@@ -7,11 +7,11 @@ jobs:
     runs-on: ubuntu-latest
     container: docker.io/fedora:latest
     steps:
-      - name: Install dependent packages for tests
-        run: dnf install anaconda python-pytest python-blivet pylint make -yq
-
       - name: Check out repository
         uses: actions/checkout@v4
+
+      - name: Install dependent packages for tests
+        run: dnf install -yq $(cat test/dependency_packages.txt)
 
       - name: lint check
         run: make runpylint

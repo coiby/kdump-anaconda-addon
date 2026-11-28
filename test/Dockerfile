@@ -1,15 +1,10 @@
 FROM fedora:rawhide
 
+COPY test/dependency_packages.txt /tmp/dependency_packages.txt
 RUN dnf update -y \
-  && dnf install -y \
-  make \
-  anaconda \
-  python3-pip \
+  && dnf install -y $(cat /tmp/dependency_packages.txt) \
+  && rm -f /tmp/dependency_packages.txt \
   && dnf clean all
-
-RUN pip install \
-  pylint \
-  pytest
 
 RUN mkdir /kdump-anaconda-addon
 WORKDIR /kdump-anaconda-addon

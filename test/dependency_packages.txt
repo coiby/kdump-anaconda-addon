@@ -1,0 +1,6 @@
+anaconda
+anaconda-gui
+make
+pylint
+python-blivet
+python-pytest
